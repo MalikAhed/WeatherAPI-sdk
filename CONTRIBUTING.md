@@ -12,6 +12,12 @@ npm ci
 npm test
 ```
 
+`npm test` runs the build automatically through the package's `pretest` script.
+
+See [AGENTS.md](AGENTS.md) for the source layout and generator commands.
+Do not hand-edit files under `ts/src/`; change the provider input or generator
+model and regenerate instead.
+
 Keep generated TypeScript changes reproducible. If you change the provider input or generator model, regenerate from `.sdk` and include the relevant source change in the same pull request. Do not commit API keys; use `WEATHERAPI_APIKEY` only in your local shell when running `scripts/live-smoke.mjs`.
 
 ## Reporting provider limitations
