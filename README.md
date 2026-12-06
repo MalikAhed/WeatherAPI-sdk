@@ -13,7 +13,14 @@ npm ci
 npm run build
 ```
 
-From the repository root, try the client in a Node script:
+Return to the repository root after building:
+
+```sh
+cd ..
+```
+
+Save the following example as an `.mjs` file in the repository root and run it
+with `node <filename>.mjs`:
 
 ```ts
 import { WeatherapiSDK } from './ts/dist/WeatherapiSDK.js'
