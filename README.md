@@ -63,7 +63,7 @@ The generated tests run offline. The focused SDK passes 218 tests, with 0 failur
 | `scripts/live-smoke.mjs` | Short example using the generated client |
 | `REPORT.md` | Findings, test results and recommendations |
 
-Start with `Current`, `Forecast` or `Search`. The assessment surface contains three entities: `Current`, `Forecast`, and `Search`. The complete provider snapshot is kept in `openapi.source.json` for reference. Read [the TypeScript reference](ts/REFERENCE.md) for their arguments.
+The assessment surface contains three entities: `Current`, `Forecast`, and `Search`. The complete provider snapshot is kept in `openapi.source.json` for reference. Read [the TypeScript reference](ts/REFERENCE.md) for their arguments.
 
 ## Regenerate
 
