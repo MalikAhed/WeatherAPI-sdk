@@ -45,6 +45,8 @@ The script uses the generated SDK. It prints a short weather summary and exits w
 
 ## Checks
 
+Start from the repository root:
+
 ```sh
 cd ts
 npm ci
@@ -69,6 +71,7 @@ The assessment surface contains three entities: `Current`, `Forecast`, and `Sear
 
 ## Regenerate
 
+Start from the repository root, even if you previously ran checks from `ts`.
 The toolchain currently needs a peer-dependency workaround:
 
 ```sh
