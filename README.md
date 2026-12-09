@@ -19,10 +19,10 @@ Return to the repository root after building:
 cd ..
 ```
 
-Save the following example as an `.mjs` file in the repository root and run it
-with `node <filename>.mjs`:
+Save the following example as `weather-example.mjs` in the repository root.
+Run it with `node weather-example.mjs`:
 
-```ts
+```js
 import { WeatherapiSDK } from './ts/dist/WeatherapiSDK.js'
 
 const apiKey = 'YOUR_WEATHERAPI_APIKEY'
