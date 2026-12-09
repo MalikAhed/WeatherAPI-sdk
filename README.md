@@ -20,14 +20,14 @@ cd ..
 ```
 
 Save the following example as `weather-example.mjs` in the repository root.
-Set `WEATHERAPI_APIKEY` privately in your shell first, then run
-`node weather-example.mjs`. Keep the key out of the example file and Git history:
+Replace the placeholder with your API key in your local copy, then run
+`node weather-example.mjs`. Never commit a real key. To keep your key out of
+example files, use the environment-variable smoke script shown below instead:
 
-```js
+```ts
 import { WeatherapiSDK } from './ts/dist/WeatherapiSDK.js'
 
-const apiKey = process.env.WEATHERAPI_APIKEY
-if (!apiKey) throw new Error('Set WEATHERAPI_APIKEY before running this example.')
+const apiKey = 'YOUR_WEATHERAPI_APIKEY'
 const client = new WeatherapiSDK({ apikey: apiKey })
 const weather = await client.Current().load({ key: apiKey, q: 'Gaza' })
 console.log(weather.data())
