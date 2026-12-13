@@ -4,7 +4,8 @@ Thanks for improving the WeatherAPI SDK.
 
 ## Before opening a pull request
 
-Run the offline generated-client checks:
+Use Node.js 24 to match [CI](.github/workflows/ci.yml). From the repository root,
+run the offline generated-client checks (no API key required):
 
 ```sh
 cd ts
