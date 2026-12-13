@@ -15,6 +15,9 @@ npm test
 
 `npm test` runs the build automatically through the package's `pretest` script.
 
+For a faster check while editing utilities, run `npm run test-utility` from `ts/`.
+It builds first, then runs only the utility tests. Run the full suite before opening a PR.
+
 See [AGENTS.md](AGENTS.md) for the source layout and generator commands.
 Do not hand-edit files under `ts/src/`; change the provider input or generator
 model and regenerate instead.
