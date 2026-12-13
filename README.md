@@ -53,7 +53,10 @@ npm ci
 npm test
 ```
 
-The generated tests run offline. The focused SDK passes 218 tests, with 0 failures and 11 skipped checks for features that were not selected. See [the report](REPORT.md) for the full-spec bulk failure and live-testing limitation. CI runs the complete suite and reports failures.
+The generated tests run offline. The recorded assessment run passed 218 tests,
+with 0 failures and 11 skipped checks for features that were not selected.
+These are historical results; use the current CI run or `npm test` output for
+the status of your checkout. See [the report](REPORT.md) for the full-spec bulk failure and live-testing limitation. CI runs the complete suite and reports failures.
 
 ## Files
 
