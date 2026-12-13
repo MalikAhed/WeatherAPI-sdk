@@ -19,10 +19,13 @@ For a faster check while editing utilities, run `npm run test-utility` from `ts/
 It builds first, then runs only the utility tests. Run the full suite before opening a PR.
 
 See [AGENTS.md](AGENTS.md) for the source layout and generator commands.
-Do not hand-edit files under `ts/src/`; change the provider input or generator
-model and regenerate instead.
 
-Keep generated TypeScript changes reproducible. If you change the provider input or generator model, regenerate from `.sdk` and include the relevant source change in the same pull request. Do not commit API keys; use `WEATHERAPI_APIKEY` only in your local shell when running `scripts/live-smoke.mjs`.
+## Regenerating the client
+
+The generator reads `openapi.json`; `openapi.source.json` is the full provider
+snapshot. Change the focused input or `.sdk/model/project.aontu`, then regenerate
+from `.sdk/`. Include the source change and regenerated output in the same pull
+request. Do not hand-edit `ts/src/`. Do not commit API keys; use `WEATHERAPI_APIKEY` only in your local shell when running `scripts/live-smoke.mjs`.
 
 ## Reporting provider limitations
 
