@@ -25,7 +25,14 @@ See [AGENTS.md](AGENTS.md) for the source layout and generator commands.
 The generator reads `openapi.json`; `openapi.source.json` is the full provider
 snapshot. Change the focused input or `.sdk/model/project.aontu`, then regenerate
 from `.sdk/`. Include the source change and regenerated output in the same pull
-request. Do not hand-edit `ts/src/`. Do not commit API keys; use `WEATHERAPI_APIKEY` only in your local shell when running `scripts/live-smoke.mjs`.
+request. Do not hand-edit `ts/src/`.
+
+## Optional live check
+
+The smoke script imports the built client from `ts/dist/`. After the offline tests,
+return to the repository root, set `WEATHERAPI_APIKEY` in your local shell, and run
+`node scripts/live-smoke.mjs`. This sends a real request for Gaza by default;
+set `WEATHERAPI_LOCATION` to query another location. Never commit your key.
 
 ## Reporting provider limitations
 
