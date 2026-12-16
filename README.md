@@ -48,13 +48,25 @@ console.log(weather.data())
 
 `Current().load()` returns an entity. Call `.data()` to read its weather response. The generated match type currently requires `key` as well as the constructor's `apikey`; this duplication is recorded in the report.
 
-For the supplied smoke script, load your key into `WEATHERAPI_APIKEY` privately in your shell, then run:
+## Live smoke check
+
+From the repository root after building, set `WEATHERAPI_APIKEY` privately in
+your shell. Set `WEATHERAPI_LOCATION` to override the default location of Gaza.
 
 ```sh
 node scripts/live-smoke.mjs
 ```
 
-The script uses the generated SDK. It prints a short weather summary and exits with a failure code if the request fails. No key was available during this assessment, so a successful authenticated live call remains unverified.
+A successful request prints the location, temperature in Celsius and condition
+text when available. If the command fails:
+
+- **Cannot find the SDK module:** run `npm run build` in `ts/` after installing dependencies.
+- **Set WEATHERAPI_APIKEY:** make sure the variable is exported to the Node process.
+- **Weather check failed:** check the key, location and plan. The script also
+  rejects responses missing a location name or numeric temperature. It omits
+  raw SDK errors because they may contain request credentials.
+
+No key was available during the assessment, so an authenticated call remains unverified.
 
 ## Checks
 
