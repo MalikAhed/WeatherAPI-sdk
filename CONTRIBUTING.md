@@ -20,6 +20,18 @@ It builds first, then runs only the utility tests. Run the full suite before ope
 
 See [AGENTS.md](AGENTS.md) for the source layout and generator commands.
 
+## Editing README examples
+
+Keep the first runnable example under `## Quickstart` in a fenced `ts` block,
+even though readers save it as an `.mjs` file. The
+[quickstart test](ts/test/ReadmeExample.test.ts) replaces client construction
+with test mode. Setup that requires a real key before construction will still
+run, so keep live-only steps outside the example.
+
+The [example suite](ts/test/readme_examples.test.ts) also checks TypeScript
+blocks in the root README, the TypeScript README and the API reference.
+Run the full TypeScript suite after changing examples.
+
 ## Testing the smoke script offline
 
 From the repository root, run `node --test scripts/live-smoke.test.mjs` with
