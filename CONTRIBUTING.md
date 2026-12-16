@@ -41,8 +41,19 @@ It checks the command's output and exit status, not provider connectivity.
 
 ## Regenerating the client
 
-The generator reads `openapi.json`; `openapi.source.json` is the full provider
-snapshot. Change the focused input or `.sdk/model/project.aontu`, then regenerate
+The focused definition appears in both `openapi.json` and
+`.sdk/def/openapi.json`. Compare them from the repository root before
+regenerating:
+
+```sh
+git diff --no-index -- openapi.json .sdk/def/openapi.json
+```
+
+Exit status 1 means the copies differ. Review the differences before choosing
+which edits to keep. The full provider snapshot, `openapi.source.json`, is
+intentionally different.
+
+After changing the focused definition or `.sdk/model/project.aontu`, regenerate
 from `.sdk/`. Include the source change and regenerated output in the same pull
 request. Do not hand-edit `ts/src/`.
 
