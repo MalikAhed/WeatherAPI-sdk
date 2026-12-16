@@ -57,6 +57,20 @@ After changing the focused definition or `.sdk/model/project.aontu`, regenerate
 from `.sdk/`. Include the source change and regenerated output in the same pull
 request. Do not hand-edit `ts/src/`.
 
+## Diagnosing documentation checks
+
+The [Documentation workflow](.github/workflows/docgen.yml) runs separately
+from the TypeScript tests. Check the first failed step:
+
+- **Generate documentation from the committed model** compiles the generator
+  sources and runs Docgen. Check the build output before editing prose.
+- **Install the pinned prose rules** downloads Vale rules. A failure here
+  happens before the documentation is checked.
+- **Check every edition** runs Docgen QA. Review the reported edition and file.
+
+On a successful run, the `documentation` artifact contains the QA manifest,
+not a published website.
+
 ## Optional live check
 
 The smoke script imports the built client from `ts/dist/`. After the offline tests,
