@@ -20,6 +20,13 @@ It builds first, then runs only the utility tests. Run the full suite before ope
 
 See [AGENTS.md](AGENTS.md) for the source layout and generator commands.
 
+## Testing the smoke script offline
+
+From the repository root, run `node --test scripts/live-smoke.test.mjs` with
+Node.js 24. This is separate from `npm test` in `ts/`. It runs a copy of the
+script against a temporary SDK stand-in, so it needs no build or API key.
+It checks the command's output and exit status, not provider connectivity.
+
 ## Regenerating the client
 
 The generator reads `openapi.json`; `openapi.source.json` is the full provider
