@@ -2,6 +2,19 @@
 
 A TypeScript client for [WeatherAPI.com](https://www.weatherapi.com/docs/), built with [Voxgig SDKGen](https://voxgig.com/sdk). This is an unofficial client and has not been published to npm.
 
+## Operations
+
+| Task | SDK method | Match fields | Result |
+| --- | --- | --- | --- |
+| [Current weather](ts/REFERENCE.md#currententity) | `Current().load()` | `key`, `q` | One entity |
+| [Forecast](ts/REFERENCE.md#forecastentity) | `Forecast().load()` | `key`, `q`, `day` | One entity |
+| [Location search](ts/REFERENCE.md#searchentity) | `Search().list()` | `key`, `q` | Array of entities |
+
+Pass the match fields together as one object. For example, for a three-day
+forecast use `client.Forecast().load({ key: apiKey, q: 'Gaza', day: 3 })`.
+The generated TypeScript field is `day` (singular), corresponding to the
+provider's `days` query parameter.
+
 ## Quickstart
 
 Use Node 24. Clone the repository, then install and build the client:
