@@ -29,7 +29,7 @@ The full provider document contains advanced and plan-dependent operations. It a
 
 ## Generator friction
 
-The first scaffold install hit an npm peer-dependency conflict: the generated project requested `@voxgig/apidef~8.22.1`, while `@voxgig/sdkgen@4.34.1` requires `@voxgig/apidef >=8.23.0`. Installing with `--legacy-peer-deps` and adding the missing `@tabnas/hoover` dependency allowed generation to continue. The workaround is recorded in the README and `.sdk/package.json`.
+The first scaffold install hit an npm peer-dependency conflict: the generated project requested `@voxgig/apidef~8.22.1`, while `@voxgig/sdkgen@4.34.1` requires `@voxgig/apidef >=8.23.0`. Installing with `--legacy-peer-deps` and adding the missing `@tabnas/hoover` dependency allowed generation to continue. The committed lockfile now includes compatible versions. Run plain `npm ci` because skipping peers omits the logger required by the generator.
 
 A live API request was not run because no WeatherAPI key was supplied. The repository includes `scripts/live-smoke.mjs` for a user-owned key; it never prints the key or commits it.
 
@@ -45,13 +45,15 @@ A live API request was not run because no WeatherAPI key was supplied. The repos
 
 ```sh
 cd .sdk
-npm ci --legacy-peer-deps
+npm ci
 npm run generate
 npx voxgig-sdkgen doctor
 cd ../ts
 npm ci
 npm run build
 npm test
+cd ..
+node --test scripts/*.test.mjs
 ```
 
 The local Node 24 run completed with 218 passing, 0 failing and 11 skipped tests.

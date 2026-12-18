@@ -15,7 +15,7 @@ The current model exposes three entities: `Current`, `Forecast` and `Search`. Ch
 
 ```sh
 cd .sdk
-npm ci --legacy-peer-deps
+npm ci
 npm run generate
 npx voxgig-sdkgen doctor
 
@@ -23,6 +23,8 @@ cd ../ts
 npm ci
 npm run build
 npm test
+cd ..
+node --test scripts/*.test.mjs
 ```
 
 The generated tests use an offline transport. A live request is optional and is run by `node scripts/live-smoke.mjs` from the repository root after setting `WEATHERAPI_APIKEY`.

@@ -51,13 +51,15 @@ function makeSpec(ctx) {
     if (ctx.ctrl.explain) {
         ctx.ctrl.explain.spec = ctx.spec;
     }
-    // Whatever prepareAuth sets in the query, under whichever name, is the
-    // credential; a key it leaves as it was is the caller's.
+    // WeatherAPI also declares its query credential as a required match field.
+    // Suppress it even when authentication writes back the same value.
     const query = { ...ctx.spec.query };
     const spec = prepareAuth(ctx);
     if (!(spec instanceof Error)) {
+        const auth = ctx.client.options().auth;
+        const credential = auth?.in === 'query' ? auth.name || 'key' : undefined;
         spec.authquery = Object.keys(spec.query || {})
-            .filter((key) => spec.query[key] !== query[key]);
+            .filter((key) => key === credential || spec.query[key] !== query[key]);
         ctx.spec = spec;
     }
     return spec;

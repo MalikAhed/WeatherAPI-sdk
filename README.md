@@ -76,9 +76,18 @@ Start from the repository root:
 cd ts
 npm ci
 npm test
+cd ..
+node --test scripts/*.test.mjs
 ```
 
-The generated tests run offline. The recorded assessment run passed 218 tests,
+The generated tests run offline. The [request contract tests](scripts/request-contract.test.mjs)
+inject a fake HTTP transport into the built client and inspect the actual URLs.
+They verify Arabic query encoding, the forecast parameter name, and that
+each request sends exactly one credential while returned entity matches omit it.
+The [CLI tests](scripts/live-smoke.test.mjs) check output and failure handling
+without a live account.
+
+The recorded assessment run passed 218 tests,
 with 0 failures and 11 skipped checks for features that were not selected.
 These are historical results; use the current CI run or `npm test` output for
 the status of your checkout. See [the report](REPORT.md) for the full-spec bulk failure and live-testing limitation. CI runs the complete suite and reports failures.
@@ -100,16 +109,22 @@ The assessment surface contains three entities: `Current`, `Forecast`, and `Sear
 ## Regenerate
 
 Start from the repository root, even if you previously ran checks from `ts`.
-The toolchain currently needs a peer-dependency workaround:
+Use the locked peer dependencies. Skipping them leaves the generator without its logger.
 
 ```sh
 cd .sdk
-npm ci --legacy-peer-deps
+npm ci
 npm run generate
 npx voxgig-sdkgen doctor
 ```
 
-Edit the input or model and regenerate; keep the TypeScript output generated. The project overlay disables generated root files so this README and CI remain project-owned.
+The generator reports one intentional template customization in
+[`MakeSpecUtility.ts`](.sdk/tm/ts/src/utility/MakeSpecUtility.ts).
+WeatherAPI declares the same key as a required query field and an authentication
+parameter. The template marks it as private even when adding authentication
+leaves its value unchanged. Keep the request contract tests passing when upgrading.
+
+Edit the input or model and regenerate. Keep the TypeScript output generated. The project overlay disables generated root files so this README and CI remain project-owned.
 
 ## License
 
